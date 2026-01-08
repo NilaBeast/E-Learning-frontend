@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+body {
+  @apply bg-gradient-to-br from-[#0f2027] via-[#203a43] to-[#2c5364] text-white;
+}
+
+.glass {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 16px;
+}
+
+/* ===== NAV LINK UNDERLINE ANIMATION ===== */
+.nav-link {
+  position: relative;
+  padding-bottom: 4px;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 2px;
+  background: linear-gradient(to right, #22d3ee, #3b82f6);
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* ACTIVE LINK */
+.nav-link.active::after {
+  width: 100%;
+}
+
+body, #root {
+  min-height: 100vh;
+}
